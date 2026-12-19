@@ -1,0 +1,13 @@
+name: Daily AI Video Bot
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+
+jobs:
+  daily-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bot starten
+        run: echo "Daily AI Video Bot gestartet!"
