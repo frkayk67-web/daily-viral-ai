@@ -1,10 +1,13 @@
+
+import os
+from pathlib import Path
 from google import genai
 
-client = genai.Client()
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
-interaction = client.interactions.create(
-    model="gemini-4-hydrogen",
-    input="""
+response = client.models.generate_content(
+    model="gemini-2.5-flash",
+    contents="""
     Erstelle ein spannendes deutsches YouTube-Shorts-Skript
     mit ungefähr 60 Sekunden Länge.
 
@@ -16,4 +19,13 @@ interaction = client.interactions.create(
     """
 )
 
-print(interaction.output_text)
+script = response.text
+
+if not script:
+    raise RuntimeError("Gemini hat kein Skript zurückgegeben.")
+
+Path("generated").mkdir(exist_ok=True)
+Path("generated/script.txt").write_text(script, encoding="utf-8")
+
+print("Videoskript erfolgreich erstellt!")
+print(script)
